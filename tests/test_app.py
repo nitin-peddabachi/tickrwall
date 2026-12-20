@@ -26,6 +26,21 @@ def test_feed_endpoint(monkeypatch):
     assert isinstance(data["dim"], bool)
 
 
+def test_feed_includes_nano_xno(monkeypatch):
+    monkeypatch.setattr(app_module.sources, "stock_quote", lambda sym: None)
+    monkeypatch.setattr(app_module.sources, "espn_scoreboard",
+                        lambda sport, league: {"events": []})
+    monkeypatch.setattr(app_module.sources, "crypto_prices",
+                        lambda ids: {"nano": {"usd": 1.25, "usd_24h_change": 2.0}})
+
+    client = app_module.app.test_client()
+    data = client.get("/feed.json").get_json()
+
+    assert app_module.config.CRYPTO.get("nano") == "XNO"
+    assert any(i["text"] == "XNO 1.25 +2.0%" and i.get("symbol") == "XNO"
+               for i in data["items"])
+
+
 def _live_event(home, away):
     return {
         "status": {"type": {"state": "in", "shortDetail": "45'"}},

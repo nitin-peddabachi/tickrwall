@@ -1,7 +1,7 @@
 WATCHLIST = ["AAPL", "NVDA", "NFLX", "GOOGL"]
 
 # CoinGecko coin id -> ticker symbol shown on the display (keyless source)
-CRYPTO = {"bitcoin": "BTC", "ethereum": "ETH", "litecoin": "LTC"}
+CRYPTO = {"bitcoin": "BTC", "ethereum": "ETH", "litecoin": "LTC", "nano": "XNO"}
 
 SOCCER_LEAGUES = ["eng.1"]  # ESPN league slugs; eng.1 = Premier League
 NFL = True
